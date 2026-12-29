@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { apiFetch } from '../api.js';
 // @ts-ignore - Vite handles CSS side-effect imports.
 import './profile.css';
 
@@ -33,7 +34,7 @@ export default function Profile({ user, onExplore }: ProfileProps) {
       try {
         const profileUrl = new URL('/api/profile', window.location.origin);
         profileUrl.searchParams.set('userEmail', userEmail);
-        const response = await fetch(profileUrl, { signal: controller.signal });
+        const response = await apiFetch(profileUrl, { signal: controller.signal });
         const result = await response.json();
 
         if (!response.ok) {
@@ -76,7 +77,7 @@ export default function Profile({ user, onExplore }: ProfileProps) {
     setWishlistError('');
 
     try {
-      const response = await fetch('/api/profile/wishlist', {
+      const response = await apiFetch('/api/profile/wishlist', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userEmail, title }),

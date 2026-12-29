@@ -11,6 +11,8 @@
 # User accounts are local runtime data
 Backend/Data/loginfo.json
 Backend/Data/loginfo.json.*
+Backend/Data/tmdb_tsi_ratings.json
+Backend/Data/tmdb_tsi_ratings.json.*
 
 # Logs and temporary files
 *.log

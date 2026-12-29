@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { apiFetch } from '../api.js';
 import HeroBar from '../components/heroBar';
+import { fetchHomeCatalog, selectFeaturedMovies } from '../components/homeCatalog';
 import MovieCategoryRow from '../components/movieCategoryRow';
 import MovieSelectionDialog from '../components/movieSelectionDialog';
 import './home.css';
@@ -17,12 +19,6 @@ const categorySections = [
     href: '/series',
     emptyMessage: 'No series are available yet.',
   },
-  {
-    title: 'Anime',
-    type: 'anime',
-    href: '/anime',
-    emptyMessage: 'No anime entries are available yet.',
-  },
 ];
 
 export default function Home({
@@ -31,12 +27,12 @@ export default function Home({
   onMovieSelect,
   onMoviesClick,
   onSeriesClick,
-  onAnimeClick,
 }) {
-  const [movies, setMovies] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [catalogs, setCatalogs] = useState({ movies: [], series: [] });
+  const [loading, setLoading] = useState({ movies: true, series: true });
+  const [errors, setErrors] = useState({ movies: '', series: '' });
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [selectedMedia, setSelectedMedia] = useState(null);
   const [selectionStep, setSelectionStep] = useState('watched');
   const [isSavingWishlist, setIsSavingWishlist] = useState(false);
   const [selectionMessage, setSelectionMessage] = useState('');
@@ -45,41 +41,45 @@ export default function Home({
   useEffect(() => {
     const controller = new AbortController();
 
-    async function fetchMovies() {
+    async function loadSection(section, loadCatalog) {
       try {
-        const response = await fetch('/api/movies', { signal: controller.signal });
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.error || 'Unable to load movies.');
+        const entries = await loadCatalog(controller.signal);
+        if (!controller.signal.aborted) {
+          setCatalogs((current) => ({ ...current, [section]: entries }));
         }
-        if (!Array.isArray(data)) {
-          throw new Error('The movies service returned an invalid response.');
-        }
-
-        setMovies(data);
       } catch (fetchError) {
         if (!controller.signal.aborted) {
-          setError(fetchError instanceof Error ? fetchError.message : 'Unable to load movies.');
+          setErrors((current) => ({
+            ...current,
+            [section]: fetchError instanceof Error
+              ? fetchError.message
+              : `Unable to load ${section}.`,
+          }));
         }
       } finally {
         if (!controller.signal.aborted) {
-          setIsLoading(false);
+          setLoading((current) => ({ ...current, [section]: false }));
         }
       }
     }
 
-    fetchMovies();
+    loadSection('movies', (signal) => fetchHomeCatalog('movies', signal));
+    loadSection('series', (signal) => fetchHomeCatalog('series', signal));
     return () => controller.abort();
   }, []);
 
-  const normalizedQuery = searchQuery.toLowerCase();
-  const matchingMovieCount = normalizedQuery
-    ? movies.filter((movie) => movie.title.toLowerCase().includes(normalizedQuery)).length
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const featuredMovies = selectFeaturedMovies(catalogs.movies);
+  const allHomeEntries = [...catalogs.movies, ...catalogs.series];
+  const matchingTitleCount = normalizedQuery
+    ? allHomeEntries.filter((entry) => entry.title.toLowerCase().includes(normalizedQuery)).length
     : 0;
+  const isLoadingCatalog = Object.values(loading).some(Boolean);
+  const hasCatalogError = Object.values(errors).some(Boolean);
 
-  const startMovieSelection = (title) => {
+  const startMovieSelection = (title, media) => {
     setSelectedMovie(title);
+    setSelectedMedia(media ?? null);
     setSelectionStep('watched');
     setSelectionMessage('');
     setSelectionError('');
@@ -88,14 +88,16 @@ export default function Home({
   const closeMovieSelection = () => {
     if (isSavingWishlist) return;
     setSelectedMovie(null);
+    setSelectedMedia(null);
     setSelectionMessage('');
     setSelectionError('');
   };
 
   const handleWatched = () => {
     const title = selectedMovie;
+    const media = selectedMedia;
     closeMovieSelection();
-    if (title) onMovieSelect(title);
+    if (title) onMovieSelect(title, media);
   };
 
   const addToWishlist = async () => {
@@ -104,10 +106,14 @@ export default function Home({
     setIsSavingWishlist(true);
     setSelectionError('');
     try {
-      const response = await fetch('/api/profile/wishlist', {
+      const response = await apiFetch('/api/profile/wishlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userEmail: user.email, title: selectedMovie }),
+        body: JSON.stringify({
+          userEmail: user.email,
+          title: selectedMovie,
+          ...(selectedMedia ?? {}),
+        }),
       });
       const result = await response.json();
 
@@ -136,7 +142,6 @@ export default function Home({
   const categoryNavigation = {
     movies: onMoviesClick,
     series: onSeriesClick,
-    anime: onAnimeClick,
   };
 
   return (
@@ -148,47 +153,54 @@ export default function Home({
           <p className="catalog-description">Find your next favorite nightmare.</p>
         </div>
 
-        {isLoading && <p className="catalog-status" role="status">Loading movies…</p>}
-        {!isLoading && error && <p className="catalog-error" role="alert">{error}</p>}
-        {!isLoading && !error && movies.length === 0 && (
-          <p className="catalog-status">No movies found.</p>
+        {loading.movies && (
+          <p className="catalog-status" role="status">Loading featured movies…</p>
         )}
-        {!isLoading && !error && movies.length > 0 && (
+        {!loading.movies && errors.movies && (
+          <p className="catalog-error" role="alert">
+            Featured movies are unavailable: {errors.movies}
+          </p>
+        )}
+        {!loading.movies && !errors.movies && featuredMovies.length === 0 && (
+          <p className="catalog-status">No movies with enough TMDB votes to feature yet.</p>
+        )}
+        {!loading.movies && !errors.movies && featuredMovies.length > 0 && (
           <HeroBar
-            slides={movies.slice(0, 6)}
+            slides={featuredMovies}
             onSelectMovie={startMovieSelection}
             paused={Boolean(selectedMovie)}
           />
         )}
-        {!isLoading && !error && normalizedQuery && matchingMovieCount === 0 && movies.length > 0 && (
+        {!isLoadingCatalog && !hasCatalogError && normalizedQuery && matchingTitleCount === 0 && (
           <p className="catalog-search-status" role="status">
-            No movie titles match “{searchQuery}”. The cards are blurred.
+            No titles match “{searchQuery}”. The cards are blurred.
           </p>
         )}
-        {!isLoading && !error && normalizedQuery && matchingMovieCount > 0 && movies.length > 0 && (
+        {!isLoadingCatalog && !hasCatalogError && normalizedQuery && matchingTitleCount > 0 && (
           <p className="catalog-search-status" role="status">
-            {matchingMovieCount} {matchingMovieCount === 1 ? 'movie' : 'movies'} found.
+            {matchingTitleCount} {matchingTitleCount === 1 ? 'title' : 'titles'} found.
           </p>
         )}
 
-        {!isLoading && !error && movies.length > 0 && (
-          <div className="home-categories">
-            {categorySections.map((category) => (
-              <MovieCategoryRow
-                key={category.type}
-                {...category}
-                movies={movies}
-                searchQuery={normalizedQuery}
-                onViewAll={categoryNavigation[category.type]}
-                onMovieSelect={startMovieSelection}
-              />
-            ))}
-          </div>
-        )}
+        <div className="home-categories">
+          {categorySections.map((category) => (
+            <MovieCategoryRow
+              key={category.type}
+              {...category}
+              movies={catalogs[category.type]}
+              searchQuery={normalizedQuery}
+              isLoading={loading[category.type]}
+              error={errors[category.type]}
+              onViewAll={categoryNavigation[category.type]}
+              onMovieSelect={startMovieSelection}
+            />
+          ))}
+        </div>
       </section>
 
       <MovieSelectionDialog
         selectedMovie={selectedMovie}
+        mediaLabel={selectedMedia?.mediaType === 'series' ? 'series' : 'movie'}
         selectionStep={selectionStep}
         isSavingWishlist={isSavingWishlist}
         selectionMessage={selectionMessage}

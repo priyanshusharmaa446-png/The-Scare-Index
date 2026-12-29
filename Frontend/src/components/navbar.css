@@ -64,6 +64,14 @@
   background: #f2f2f4;
 }
 
+.site-navbar__signout-error {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 16px;
+  color: #b42318;
+  font-size: 12px;
+}
+
 .site-navbar__signout:focus-visible,
 .site-navbar__label:focus-visible {
   outline: 3px solid rgb(114 43 54 / 28%);

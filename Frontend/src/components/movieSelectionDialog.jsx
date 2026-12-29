@@ -1,5 +1,6 @@
 export default function MovieSelectionDialog({
   selectedMovie,
+  mediaLabel = 'movie',
   selectionStep,
   isSavingWishlist,
   selectionMessage,
@@ -29,8 +30,8 @@ export default function MovieSelectionDialog({
       >
         {selectionStep === 'watched' && (
           <>
-            <p className="movie-choice-eyebrow">MOVIE SELECTION</p>
-            <h2 id="movie-choice-title">Have you watched this movie?</h2>
+            <p className="movie-choice-eyebrow">{mediaLabel.toUpperCase()} SELECTION</p>
+            <h2 id="movie-choice-title">Have you watched this {mediaLabel}?</h2>
             <p className="movie-choice-title">{selectedMovie}</p>
             <div className="movie-choice-actions">
               <button
@@ -91,7 +92,7 @@ export default function MovieSelectionDialog({
               autoFocus
               onClick={onClose}
             >
-              Back to movies
+              Back to {mediaLabel}
             </button>
           </>
         )}

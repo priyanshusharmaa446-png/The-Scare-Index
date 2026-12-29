@@ -7,6 +7,8 @@ export default function MovieCategoryRow({
   emptyMessage,
   movies,
   searchQuery,
+  isLoading = false,
+  error = '',
   onViewAll,
   onMovieSelect,
 }) {
@@ -41,18 +43,26 @@ export default function MovieCategoryRow({
         </a>
       </header>
 
-      {rowMovies.length > 0 ? (
+      {isLoading ? (
+        <p className="home-category__empty" role="status">Loading {title.toLowerCase()}…</p>
+      ) : error ? (
+        <p className="home-category__empty" role="alert">{error}</p>
+      ) : rowMovies.length > 0 ? (
         <div className="home-category__grid">
           {rowMovies.map((movie) => {
             const matches = movie.title.toLowerCase().includes(searchQuery);
             return (
               <MovieCard
-                key={movie.title}
+                key={movie.tmdb_id ? `${movie.type}-${movie.tmdb_id}` : movie.title}
                 title={movie.title}
                 image={movie.picture.url}
-                rating={`${movie.imdb_rating}/10`}
+                rating={typeof movie.imdb_rating === 'number'
+                  ? `${movie.imdb_rating}/10`
+                  : ''}
                 tsiScore={movie.tsi_score}
                 tsiRatingCount={movie.tsi_rating_count}
+                tmdbId={movie.tmdb_id}
+                mediaType={movie.media_type}
                 isHighlighted={Boolean(searchQuery) && matches}
                 isDimmed={Boolean(searchQuery) && !matches}
                 onClick={onMovieSelect}

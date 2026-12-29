@@ -52,9 +52,9 @@ export default function HeroBar({ slides = [], onSelectMovie, paused = false }) 
     >
       <div
         className="featured-carousel__background"
-        key={featuredMovie.title}
+        key={featuredMovie.tmdb_id ?? featuredMovie.title}
         style={{
-          backgroundImage: `linear-gradient(90deg, rgb(16 17 21 / 96%) 0%, rgb(16 17 21 / 78%) 44%, rgb(16 17 21 / 18%) 100%), url("${featuredMovie.picture.url}")`,
+          backgroundImage: `linear-gradient(90deg, rgb(16 17 21 / 96%) 0%, rgb(16 17 21 / 78%) 44%, rgb(16 17 21 / 18%) 100%), url("${featuredMovie.backdrop_url || featuredMovie.picture.url}")`,
         }}
         aria-hidden="true"
       />
@@ -67,7 +67,11 @@ export default function HeroBar({ slides = [], onSelectMovie, paused = false }) 
         <button
           className="featured-carousel__action"
           type="button"
-          onClick={() => onSelectMovie(featuredMovie.title)}
+          onClick={() => onSelectMovie(featuredMovie.title, {
+            tmdbId: featuredMovie.tmdb_id,
+            mediaType: featuredMovie.media_type,
+            posterUrl: featuredMovie.picture.url,
+          })}
         >
           Explore title
         </button>

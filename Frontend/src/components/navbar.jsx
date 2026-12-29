@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Search from './search';
 import './navbar.css';
 
@@ -9,13 +10,14 @@ export default function Navbar({
   onProfileClick,
   onMoviesClick,
   onSeriesClick,
-  onAnimeClick,
   isHome,
   isProfile,
   isMovies,
   isSeries,
-  isAnime,
 }) {
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
+
   const handleNavigationClick = (event, navigate) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       return;
@@ -23,6 +25,21 @@ export default function Navbar({
 
     event.preventDefault();
     navigate();
+  };
+
+  const handleSignOut = async () => {
+    setIsSigningOut(true);
+    setSignOutError('');
+
+    try {
+      await onSignOut();
+    } catch (error) {
+      setSignOutError(
+        error instanceof Error ? error.message : 'Unable to sign out. Please try again.',
+      );
+    } finally {
+      setIsSigningOut(false);
+    }
   };
 
   return (
@@ -41,9 +58,17 @@ export default function Navbar({
 
           <div className="site-navbar__account">
             <span className="site-navbar__account-name">{user.name || user.email}</span>
-            <button className="site-navbar__signout" type="button" onClick={onSignOut}>
-              Sign out
+            <button
+              className="site-navbar__signout"
+              type="button"
+              onClick={handleSignOut}
+              disabled={isSigningOut}
+            >
+              {isSigningOut ? 'Signing out…' : 'Sign out'}
             </button>
+            {signOutError && (
+              <span className="site-navbar__signout-error" role="alert">{signOutError}</span>
+            )}
           </div>
         </div>
 
@@ -87,16 +112,6 @@ export default function Navbar({
                 onClick={(event) => handleNavigationClick(event, onSeriesClick)}
               >
                 Series
-              </a>
-            </li>
-            <li>
-              <a
-                className={`site-navbar__label${isAnime ? ' site-navbar__label--active' : ''}`}
-                href="/anime"
-                aria-current={isAnime ? 'page' : undefined}
-                onClick={(event) => handleNavigationClick(event, onAnimeClick)}
-              >
-                Anime
               </a>
             </li>
           </ul>

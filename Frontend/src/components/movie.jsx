@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { apiFetch } from '../api.js';
 import './movie.css';
 
 const answerOptions = ['yes', 'kinda', 'no'];
@@ -36,11 +37,11 @@ function isValidQuestionData(data) {
   return Math.abs(totalWeight - 100) < 0.001;
 }
 
-export default function Movie({ title, user }) {
+export default function Movie({ title, user, tmdbId, mediaType, posterUrl }) {
   const formId = useId();
   const requestedTitle = typeof title === 'string' ? title.trim() : '';
   const userEmail = typeof user?.email === 'string' ? user.email.trim().toLowerCase() : '';
-  const reviewKey = `${requestedTitle}\u0000${userEmail}`;
+  const reviewKey = `${requestedTitle}\u0000${userEmail}\u0000${tmdbId ?? ''}\u0000${mediaType ?? ''}`;
   const [movie, setMovie] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
@@ -66,10 +67,14 @@ export default function Movie({ title, user }) {
           window.location.origin,
         );
         ratingStatusUrl.searchParams.set('userEmail', userEmail);
+        if (Number.isSafeInteger(tmdbId) && ['movies', 'series'].includes(mediaType)) {
+          ratingStatusUrl.searchParams.set('tmdbId', String(tmdbId));
+          ratingStatusUrl.searchParams.set('mediaType', mediaType);
+        }
 
         const [moviesResponse, ratingResponse] = await Promise.all([
-          fetch('/api/movies', { signal: controller.signal }),
-          fetch(ratingStatusUrl, { signal: controller.signal }),
+          apiFetch('/api/movies', { signal: controller.signal }),
+          apiFetch(ratingStatusUrl, { signal: controller.signal }),
         ]);
 
         const [movies, ratingStatus] = await Promise.all([
@@ -105,11 +110,21 @@ export default function Movie({ title, user }) {
           throw new Error('The saved rating data is invalid.');
         }
 
-        const matchingMovie = movies.find((item) => (
+        const localMovie = movies.find((item) => (
           item &&
           typeof item.title === 'string' &&
           item.title.trim().toLowerCase() === requestedTitle.toLowerCase()
         ));
+        const matchingMovie = localMovie || (
+          Number.isSafeInteger(tmdbId) &&
+          ['movies', 'series'].includes(mediaType)
+            ? {
+              title: requestedTitle,
+              type: mediaType,
+              picture: { url: posterUrl },
+            }
+            : null
+        );
 
         if (!matchingMovie) {
           throw new Error(`No movie was found for "${requestedTitle}".`);
@@ -117,7 +132,9 @@ export default function Movie({ title, user }) {
 
         let questionData = null;
         if (!ratingStatus.hasRated) {
-          const questionsResponse = await fetch('/api/questions', { signal: controller.signal });
+          const questionsResponse = await apiFetch('/api/questions', {
+            signal: controller.signal,
+          });
           questionData = await questionsResponse.json();
           if (!questionsResponse.ok) {
             throw new Error(questionData.error || 'Rating questions are unavailable right now.');
@@ -155,7 +172,7 @@ export default function Movie({ title, user }) {
 
     loadReviewData();
     return () => controller.abort();
-  }, [requestedTitle, userEmail, reviewKey]);
+  }, [requestedTitle, userEmail, tmdbId, mediaType, posterUrl, reviewKey]);
 
   const handleAnswerChange = (questionId, answer) => {
     setAnswers((currentAnswers) => ({ ...currentAnswers, [questionId]: answer }));
@@ -179,12 +196,18 @@ export default function Movie({ title, user }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/movies/${encodeURIComponent(movie.title)}/ratings`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ answers, userEmail }),
+          body: JSON.stringify({
+            answers,
+            userEmail,
+            ...(Number.isSafeInteger(tmdbId) && ['movies', 'series'].includes(mediaType)
+              ? { tmdbId, mediaType }
+              : {}),
+          }),
         },
       );
       const result = await response.json();

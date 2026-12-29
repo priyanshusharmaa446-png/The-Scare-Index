@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function AuthCard({ isSignUp = false, onSubmit }) {
+export default function AuthCard({ isSignUp = false, onSubmit, statusMessage = '' }) {
   const [signUpMode, setSignUpMode] = useState(isSignUp);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -43,6 +43,7 @@ export default function AuthCard({ isSignUp = false, onSubmit }) {
               ? 'Sign up to get started.'
               : 'Sign in to continue to your account.'}
           </p>
+          {statusMessage && <p className="auth-error" role="alert">{statusMessage}</p>}
         </header>
 
         <form className="auth-form" onSubmit={handleSubmit}>

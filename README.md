@@ -10,7 +10,7 @@ The site displays a community TSI score alongside the number of submitted rating
 
 ## Features
 
-- Browse horror movies, series, and anime, with a featured carousel and category pages.
+- Browse horror movies and series, with a featured carousel and category pages.
 - Search the catalog and view poster cards with community TSI information.
 - Sign up and sign in to submit ratings and manage a personal wishlist.
 - Add titles to a wishlist and mark them as watched.
@@ -19,7 +19,7 @@ The site displays a community TSI score alongside the number of submitted rating
 ## Technology
 
 - **Frontend:** React, Vite, and JavaScript/JSX (with a TypeScript profile page).
-- **Backend:** Node.js HTTP server using built-in APIs.
+- **Backend:** Node.js and Express.
 - **Storage:** JSON files in `Backend/Data/`.
 
 ## Run locally
@@ -44,6 +44,21 @@ npm run dev
 
 Open the local URL printed by Vite. During development, Vite proxies `/api` requests to the backend on port `3002`.
 
+## Test the TMDB movie endpoint
+
+Copy `Backend/.env.example` to `Backend/.env` and replace the placeholders with your TMDB API Read Access Token and a random `SESSION_SECRET` of at least 32 characters. Keep `.env` private; it is ignored by Git. The backend uses the session secret to sign a 30-day HTTP-only login cookie. For a deployed frontend hosted on a separate origin, set `FRONTEND_ORIGINS` to its exact origin (or comma-separated allowed origins). Restart the backend after changing these settings.
+
+With the backend running, the paginated catalog endpoints are:
+
+```text
+http://127.0.0.1:3002/api/tmdb/movies?page=1
+http://127.0.0.1:3002/api/tmdb/series?page=1
+```
+
+Both endpoints accept a `page` query parameter and return pagination metadata with each page of results. The original `GET /api/tmdb/movies` URL without a page parameter remains available and returns its first-page movie array. Movies are discovered using the Horror genre, and series use TMDB's Horror keyword. Results include poster URLs and local TSI scores when available; results without posters are omitted. TMDB vote averages are not used as TSI scores.
+
+The Movies and Series pages display TMDB discovery results only. Matching local titles contribute their saved TSI scores and rating counts, but local catalog entries are not added to those pages.
+
 Useful frontend commands:
 
 ```sh
@@ -56,6 +71,7 @@ npm run lint
 - `Backend/Data/movies.json` contains the catalog, poster URLs, and community TSI scores and rating counts.
 - `Backend/Data/questions.json` contains the prompts, answer scale, and weights used to calculate personal TSI.
 - `Backend/Data/loginfo.json` stores account records and wishlists. It is local runtime data and should not be committed.
+- `Backend/Data/tmdb_tsi_ratings.json` stores TSI ratings for TMDB titles that are not already in the local catalog. It is generated at runtime and should not be committed.
 
 The backend updates movie scores and account data through its API; the browser does not write directly to these files. Passwords are stored as salted scrypt hashes.
 
