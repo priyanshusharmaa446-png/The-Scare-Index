@@ -1,0 +1,631 @@
+[
+  {
+    "title": "Get Out (2017)",
+    "type": "movies",
+    "imdb_rating": 7.8,
+    "tsi_score": 85.625,
+    "picture": {
+      "url": "https://m.media-amazon.com/images/M/MV5BOGMzMjFiMDUtZWQ5Ny00MTUyLWEyYzItMzcwNzJjNzBmMjI4XkEyXkFqcGc@._V1_.jpg",
+      "copyright": "Public Domain (Simple text logo below threshold of originality); official promotional posters remain copyrighted by Universal Pictures."
+    },
+    "tsi_rating_count": 4,
+    "tsi_user_ratings": [
+      {
+        "userEmail": "priyanshusharmaa446@gmail.com",
+        "personalScore": 100
+      },
+      {
+        "userEmail": "x@x.com",
+        "personalScore": 55
+      }
+    ]
+  },
+  {
+    "title": "The Conjuring (2013)",
+    "type": "movies",
+    "imdb_rating": 7.5,
+    "tsi_score": 30,
+    "picture": {
+      "url": "https://m.media-amazon.com/images/M/MV5BMTM3NjA1NDMyMV5BMl5BanBnXkFtZTcwMDQzNDMzOQ@@._V1_.jpg",
+      "copyright": "Public Domain (Simple geometric/text wordmark); official promotional posters remain copyrighted by Warner Bros. Pictures."
+    },
+    "tsi_rating_count": 1,
+    "tsi_user_ratings": [
+      {
+        "userEmail": "priyanshusharmaa446@gmail.com",
+        "personalScore": 30
+      }
+    ]
+  },
+  {
+    "title": "A Quiet Place (2018)",
+    "type": "movies",
+    "imdb_rating": 7.5,
+    "tsi_score": 75,
+    "picture": {
+      "url": "https://resizing.flixster.com/or3jxjzmcmu88rC-mcksfO642IU=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzNmYjhmOGMzLWU1YjctNGEyNS04OTJhLWY4YmIwMjNmZmFiMC53ZWJw",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by Paramount Pictures."
+    },
+    "tsi_rating_count": 1,
+    "tsi_user_ratings": [
+      {
+        "userEmail": "priyanshusharmaa446@gmail.com",
+        "personalScore": 75
+      }
+    ]
+  },
+  {
+    "title": "Hereditary (2018)",
+    "type": "movies",
+    "imdb_rating": 7.3,
+    "tsi_score": 85,
+    "picture": {
+      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSprS03Ut9ocf2snlpoAwgbc-ho-hsPNBAL2vr09Gp7EWkIW826VEUY664&s=10",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by A24."
+    },
+    "tsi_rating_count": 1,
+    "tsi_user_ratings": [
+      {
+        "userEmail": "priyanshusharmaa446@gmail.com",
+        "personalScore": 85
+      }
+    ]
+  },
+  {
+    "title": "Talk to Me (2022)",
+    "type": "movies",
+    "imdb_rating": 7,
+    "tsi_score": 85,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by A24 / RackaRacka."
+    },
+    "tsi_rating_count": 1,
+    "tsi_user_ratings": [
+      {
+        "userEmail": "priyanshusharmaa446@gmail.com",
+        "personalScore": 85
+      }
+    ]
+  },
+  {
+    "title": "The Witch (2015)",
+    "type": "movies",
+    "imdb_rating": 7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by A24."
+    }
+  },
+  {
+    "title": "The Babadook (2014)",
+    "type": "movies",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by Causeway Films."
+    }
+  },
+  {
+    "title": "Sinister (2012)",
+    "type": "movies",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by Summit Entertainment."
+    }
+  },
+  {
+    "title": "It Follows (2014)",
+    "type": "movies",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by RADiUS-TWC."
+    }
+  },
+  {
+    "title": "Insidious (2010)",
+    "type": "movies",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text wordmark); official promotional posters remain copyrighted by FilmDistrict / Sony Pictures."
+    }
+  },
+  {
+    "title": "Train to Busan (2016)",
+    "type": "movies",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+    }
+  },
+  {
+    "title": "It (2017)",
+    "type": "movies",
+    "imdb_rating": 7.3,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text logo below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Substance (2024)",
+    "type": "movies",
+    "imdb_rating": 7.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text logo below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Black Phone (2021)",
+    "type": "movies",
+    "imdb_rating": 6.9,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Nope (2022)",
+    "type": "movies",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Oddity (2024)",
+    "type": "movies",
+    "imdb_rating": 6.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text logo below threshold of originality)"
+    }
+  },
+  {
+    "title": "Halloween (2018)",
+    "type": "movies",
+    "imdb_rating": 6.5,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text logo below threshold of originality)"
+    }
+  },
+  {
+    "title": "Evil Dead Rise (2023)",
+    "type": "movies",
+    "imdb_rating": 6.5,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+    }
+  },
+  {
+    "title": "Annabelle: Creation (2017)",
+    "type": "movies",
+    "imdb_rating": 6.5,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple text logo below threshold of originality)"
+    }
+  },
+  {
+    "title": "Five Nights at Freddy's (2023)",
+    "type": "movies",
+    "imdb_rating": 5.4,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Widow's Bay (2026)",
+    "type": "series",
+    "imdb_rating": 8.1,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Carrie (2026)",
+    "type": "series",
+    "imdb_rating": 7.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "IT: Welcome to Derry (2025)",
+    "type": "series",
+    "imdb_rating": 7.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Crystal Lake (2026)",
+    "type": "series",
+    "imdb_rating": 7.5,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Something Very Bad Is Going to Happen (2026)",
+    "type": "series",
+    "imdb_rating": 6.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Beauty (2026)",
+    "type": "series",
+    "imdb_rating": 6.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Dexter: Resurrection (2025)",
+    "type": "series",
+    "imdb_rating": 9.0,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Beast in Me (2025)",
+    "type": "series",
+    "imdb_rating": 7.4,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikipedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Cape Fear (2026)",
+    "type": "series",
+    "imdb_rating": 6.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Alien: Earth (2025)",
+    "type": "series",
+    "imdb_rating": 7.1,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Last of Us (2023–2025)",
+    "type": "series",
+    "imdb_rating": 8.4,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Squid Game (2021–2025)",
+    "type": "series",
+    "imdb_rating": 8.0,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Yellowjackets (2021–2026)",
+    "type": "series",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/File:Yellowjackets_(TV_series_logo).svg",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Wednesday (2022–2025)",
+    "type": "series",
+    "imdb_rating": 8.0,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/File:Wednesday_(Netflix_TV_series)_logo.svg",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "American Horror Story (2011–2026)",
+    "type": "series",
+    "imdb_rating": 7.9,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "American Horror Stories (2021–2024)",
+    "type": "series",
+    "imdb_rating": 6.3,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Castlevania: Nocturne (2023–2025)",
+    "type": "series",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/File:Castlevania-nocturne-logo.png",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Based on a True Story (2023–2024)",
+    "type": "series",
+    "imdb_rating": 7.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Institute (2025–2026)",
+    "type": "series",
+    "imdb_rating": 6.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Summer Hikaru Died (2025)",
+    "type": "anime",
+    "imdb_rating": 7.9,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Dandadan (2024–)",
+    "type": "anime",
+    "imdb_rating": 8.3,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Uzumaki (2024)",
+    "type": "anime",
+    "imdb_rating": 6.4,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Takopi's Original Sin (2025)",
+    "type": "anime",
+    "imdb_rating": 8.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Tougen Anki (2025)",
+    "type": "anime",
+    "imdb_rating": 6.5,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Hell Teacher: Jigoku Sensei Nube (2025–2026)",
+    "type": "anime",
+    "imdb_rating": 6.3,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Daemons of the Shadow Realm (2026)",
+    "type": "anime",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Dark Gathering (2023)",
+    "type": "anime",
+    "imdb_rating": 7.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Summer Time Rendering (2022)",
+    "type": "anime",
+    "imdb_rating": 8.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Chainsaw Man (2022–)",
+    "type": "anime",
+    "imdb_rating": 8.3,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://wikimedia.org",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Death Note (2006–2007)",
+    "type": "anime",
+    "imdb_rating": 8.9,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/File:Death_Note_Logo.png",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Monster (2004–2005)",
+    "type": "anime",
+    "imdb_rating": 8.8,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Parasyte: The Maxim (2014–2015)",
+    "type": "anime",
+    "imdb_rating": 8.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Tokyo Ghoul (2014)",
+    "type": "anime",
+    "imdb_rating": 7.7,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Ghoul_Anime_Logo_monochro.jpg",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Paranoia Agent (2004)",
+    "type": "anime",
+    "imdb_rating": 7.9,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "The Promised Neverland (2019–2021)",
+    "type": "anime",
+    "imdb_rating": 8.1,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Another (2012)",
+    "type": "anime",
+    "imdb_rating": 7.4,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Shiki (2010–2011)",
+    "type": "anime",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Devilman: Crybaby (2018)",
+    "type": "anime",
+    "imdb_rating": 7.6,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  },
+  {
+    "title": "Puella Magi Madoka Magica (2011)",
+    "type": "anime",
+    "imdb_rating": 8.2,
+    "tsi_score": null,
+    "picture": {
+      "url": "https://commons.wikimedia.org/wiki/Category:Logos_of_anime",
+      "copyright": "Public Domain (Simple geometric/text wordmark below threshold of originality)"
+    }
+  }
+]

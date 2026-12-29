@@ -1,0 +1,44 @@
+{
+  "ratingScale": {
+    "no": 0,
+    "kinda": 0.5,
+    "yes": 1
+  },
+  "questions": [
+    {
+      "id": "atmosphere",
+      "label": "Haunting atmosphere",
+      "prompt": "Did the atmosphere make the movie feel frightening or deeply unsettling?",
+      "weight": 30,
+      "required": true
+    },
+    {
+      "id": "creative_scares",
+      "label": "Creative scares",
+      "prompt": "Did it scare you in inventive or unexpected ways?",
+      "weight": 25,
+      "required": true
+    },
+    {
+      "id": "sustained_tension",
+      "label": "Sustained tension",
+      "prompt": "Did it keep you on edge through the movie?",
+      "weight": 20,
+      "required": true
+    },
+    {
+      "id": "lingering_impact",
+      "label": "Lingering impact",
+      "prompt": "Did the fear or unease stick with you afterward?",
+      "weight": 15,
+      "required": true
+    },
+    {
+      "id": "jump_scares",
+      "label": "Jump scares",
+      "prompt": "Were the jump scares effective?",
+      "weight": 10,
+      "required": true
+    }
+  ]
+}
